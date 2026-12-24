@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><title>Sprint Lab Mobile</title><style>:root{color-scheme:dark;--bg:#0b0d10;--panel:#15181e;--tile:#1d222a;--border:#2a303a;--lime:#c4ff47;--a:#4da3ff;--b:#ff9650;--soft:#bcc6d3;font:15px/1.38 system-ui,sans-serif;background:var(--bg);color:#f7f9ff;font-variant-numeric:tabular-nums}
-*{box-sizing:border-box}[hidden],video,.sr-only,#topStatus,.repDiagnostics,.zoneHint,#progress,.repMeta,.empty:not([hidden])~video,#guide{display:none!important}
+*{box-sizing:border-box}[hidden],.sr-only,#topStatus,.repDiagnostics,.zoneHint,#progress,.repMeta,.empty:not([hidden])~video,#guide{display:none!important}
 body{margin:auto;max-width:1220px;padding:0 18px calc(85px + env(safe-area-inset-bottom))}
 header,.row,#summaryHead,#more,.markerTools,.numbers,.optionButtons,h1,.playbackButtons{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 header,.spread,#summaryHead,.numbers{justify-content:space-between}header{padding:16px 0}h1,h2,p{margin:0}h1{font-size:24px;letter-spacing:-1px;font-style:italic}h1 svg{color:var(--lime)}h2{font-size:18px;letter-spacing:-.35px}small,.note,.muted,p,.status{font-size:13px;color:var(--soft);display:block}.appSubtitle{margin-left:38px}
@@ -61,8 +61,19 @@ body.home #zoneHelp,body.home #reviewPanel{display:none}#start #config>.row butt
 @media(max-height:700px) and (orientation:portrait){.appSubtitle,#diagram{display:none}#start{margin-top:0}.controls .status{max-height:34px;overflow:auto}header{padding-block:4px}#summaryHead{margin-bottom:2px}.pair>.panel{gap:1px}.markerButton{min-height:30px}.playbackButtons>*{min-height:34px}.playbackButtons{gap:2px}}
 @media(max-width:720px){#trackbar{margin-right:15%}.modes button{min-height:62px}.pair .file{top:auto}.stage .overlay{font-size:10px}}
 @media(min-width:721px){#trackbar{margin:0 316px 0 318px}.pair .stage{max-height:48dvh;width:100%}.editor .stage{max-height:none}}
+video{display:block;position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none}
+.slot input[type=file]{position:absolute;inset:0;opacity:0;width:100%;height:100%;z-index:3;font-size:16px}
+.slot:focus-within{outline:2px solid var(--lime)}
+.slot .plus{position:absolute;inset:0;display:grid;place-items:center;font-size:35px;color:var(--rep)}
+.slot.loaded .plus,.slot.loading .plus{display:none}
+.slot.loading:after{content:"";position:absolute;top:42%;left:calc(50% - 12px);width:22px;height:22px;border:3px solid #505963;border-top-color:var(--lime);border-radius:50%;animation:turn .9s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.slot.loaded{border-style:solid;border-color:var(--rep)}
+.slot.loading small,.slot.loaded small{color:white;background:#000d;font-size:12px;padding:7px}
+#loadNote{overflow-wrap:anywhere}#loadNote:empty{display:none}
+#resumeLoad{width:100%;color:var(--lime)}.slot .readyTag{position:absolute;top:9px;right:6px;color:var(--lime);background:#0b0d10ed;padding:4px 6px;font-size:12px;border-radius:6px}
 </style></head><body><header><div><h1><svg width="30" height="24" viewBox="0 0 30 24" fill="currentColor" aria-hidden="true"><path d="M1 21 12 3h5L6 21zm8 0L20 3h9l-3 5h-4l-8 13zm9 0 6-10h5l-6 10z"/></svg>Sprint Lab</h1><div class="muted appSubtitle">Sprint Performance Analysis</div></div><div class="analyzeBlock"><button class="primary" id="analyze">Analyze both</button><div id="topStatus" class="note" style="max-width:300px">Open two videos</div></div></header>
-<main><div id="viewCompare" class="appView"><section id="start"><div class="row spread"><h2>New session</h2><label class="file">Select both<input id="both" type="file" multiple accept="video/*,.mov,.mp4"></label></div><div id="selects"></div><div id="config"><div id="sessionHome"></div><div class="modes"><button data-mode="basic">Basic <small>4 cones · fly time</small></button><button data-mode="detail">Detailed <small>6 cones · splits & steps</small></button></div><div id="diagram"></div><div id="sameHome"></div><button id="begin" class="primary">Analyze videos</button><div class="row spread"><button id="detect">Review auto cones</button><button id="preview">Preview &amp; calibrate</button></div><p id="loadNote" role="status"></p></div></section><div id="studio"><div id="summaryHead"><h2 id="quickTitle"></h2><button id="gateTimesLink">Gate times</button><button id="openMetrics">All metrics ›</button></div><div id="screenHome"></div><div id="quickDelta"></div><div id="stepReturn" class="panel stepReturn" hidden><span id="stepPreview"></span><button id="returnSteps">Back to steps</button></div><section class="pair" id="screens">
+<main><div id="viewCompare" class="appView"><section id="start"><div class="row spread"><h2>New session</h2><label class="file">Select both<input id="both" type="file" multiple accept="video/*,.mov,.mp4"></label></div><div id="selects"></div><div id="config"><div id="sessionHome"></div><div class="modes"><button data-mode="basic">Basic <small>4 cones · fly time</small></button><button data-mode="detail">Detailed <small>6 cones · splits & steps</small></button></div><div id="diagram"></div><div id="sameHome"></div><button id="begin" class="primary">Analyze videos</button><div class="row spread"><button id="detect">Review auto cones</button><button id="preview">Preview &amp; calibrate</button></div><button id="resumeLoad" hidden>Retry opening video</button><p id="loadNote" role="status"></p></div></section><div id="studio"><div id="summaryHead"><h2 id="quickTitle"></h2><button id="gateTimesLink">Gate times</button><button id="openMetrics">All metrics ›</button></div><div id="screenHome"></div><div id="quickDelta"></div><div id="stepReturn" class="panel stepReturn" hidden><span id="stepPreview"></span><button id="returnSteps">Back to steps</button></div><section class="pair" id="screens">
 <div class="panel"><div class="row spread"><h2>Rep A</h2><label class="file">Open video<input id="fileA" type="file" accept="video/*,.mov,.mp4,.webm"></label></div><div class="stage"><b class="badge">Rep A</b><span class="overlay" id="overlayA"></span><canvas id="cA" width="960" height="540"></canvas><div class="empty" id="emptyA"><b>First rep</b>Select your training footage</div><video id="vA" muted playsinline preload="auto"></video></div><div class="numbers"><strong id="quickTimeA">—</strong> s <span><b id="quickSpeedA">—</b> m/s</span><small id="quickSourceA"></small></div><div class="markerTools" id="markerToolsA" hidden><button id="zoomEditA">Zoom in</button><button id="fullEditA">Full view</button><button id="undoPointA" title="Undo last selected cone" disabled>↶ Undo point</button><button id="saveZoneA" class="primary" hidden>Save markers</button><button id="redoA">Redo</button><button id="prevPointA">Previous</button><button id="resetA">Reset</button><button id="adjustA">Adjust manually</button><small id="editMagA">1×</small><button id="cancelEditA" style="margin-left:auto">Cancel edit</button><p class="editPrompt" id="editPromptA"></p></div><div class="repMeta"><span class="filename" id="nameA">No video</span><small id="zoneBadgeA" class="zoneBadge">No clip</small></div><div class="row spread"><button class="markerButton" id="gateA" hidden>Set 10 m zone</button><button id="midA" class="markerButton" hidden>Set midpoint</button><div class="repDiagnostics"><small id="alignA">Clip start</small><small id="viewA">Original view</small><small id="timeA">0.000 s</small></div></div><p id="zoneA" class="zoneHint" hidden></p></div>
 <div class="panel"><div class="row spread"><h2>Rep B</h2><label class="file">Open video<input id="fileB" type="file" accept="video/*,.mov,.mp4,.webm"></label></div><div class="stage"><b class="badge">Rep B</b><span class="overlay" id="overlayB"></span><canvas id="cB" width="960" height="540"></canvas><div class="empty" id="emptyB"><b>Second rep</b>Select another training rep</div><video id="vB" muted playsinline preload="auto"></video></div><div class="numbers"><strong id="quickTimeB">—</strong> s <span><b id="quickSpeedB">—</b> m/s</span><small id="quickSourceB"></small></div><div class="markerTools" id="markerToolsB" hidden><button id="zoomEditB">Zoom in</button><button id="fullEditB">Full view</button><button id="undoPointB" title="Undo last selected cone" disabled>↶ Undo point</button><button id="saveZoneB" class="primary" hidden>Save markers</button><button id="redoB">Redo</button><button id="prevPointB">Previous</button><button id="resetB">Reset</button><button id="adjustB">Adjust manually</button><small id="editMagB">1×</small><button id="cancelEditB" style="margin-left:auto">Cancel edit</button><p class="editPrompt" id="editPromptB"></p></div><div class="repMeta"><span class="filename" id="nameB">No video</span><small id="zoneBadgeB" class="zoneBadge">No clip</small></div><div class="row spread"><button class="markerButton" id="gateB" hidden>Set 10 m zone</button><button id="midB" class="markerButton" hidden>Set midpoint</button><div class="repDiagnostics"><small id="alignB">Clip start</small><small id="viewB">Original view</small><small id="timeB">0.000 s</small></div></div><p id="zoneB" class="zoneHint" hidden></p></div>
 </section>
@@ -77,7 +88,7 @@ let pacedPlayback=false,paceNext=0;let playing=false,scanning=false,stopScan=fal
 const poseC=document.createElement("canvas");poseC.width=poseC.height=384;const poseX=poseC.getContext("2d");
 const links=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[27,29],[29,31],[27,31],[24,26],[26,28],[28,30],[30,32],[28,32]];
 const fmt=(n,d=2)=>Number.isFinite(n)?n.toFixed(d):'—',num=id=>{const s=$(id).value.trim(),n=Number(s);return s&&Number.isFinite(n)&&n>0?n:null};
-const ratio=()=>num('fps')&&num('capture')?num('fps')/num('capture'):null, scale=()=>ratio()||1, status=t=>{$('operation').textContent=t;$('loadNote').textContent=t;$('status').textContent=t;$('topStatus').textContent=t},ready=r=>r.v.readyState>=2&&Number.isFinite(r.v.duration),active=()=>reps.find(r=>r.id===$('active').value);
+const ratio=()=>num('fps')&&num('capture')?num('fps')/num('capture'):null, scale=()=>ratio()||1, status=t=>{$('operation').textContent=t;$('loadNote').textContent=t;$('status').textContent=t;$('topStatus').textContent=t},ready=r=>!r.loading&&!r.loadError&&r.v.readyState>=2&&Number.isFinite(r.v.duration),active=()=>reps.find(r=>r.id===$('active').value);
 const anchor=r=>r.manualStart??r.start??referenceZone(r)?.nearEntry??r.motionStart??0, aligned=r=>r.manualStart!=null||r.start!=null||!!referenceZone(r),refGeometry={entry:1296/1920,exit:612/1920,band:.51,mid:955/1920,groundEntry:610/1080,groundExit:610/1080};
 // Clip-specific presets are based on visually inspected original frames; not electronic timing.
 const referenceProfiles={
@@ -188,8 +199,67 @@ function play(){if(scanning||!reps.some(ready))return;if(playing){stop();return}
  playing=true;playOrigin=clock;playStamp=performance.now();paceNext=playStamp+(slowPlaybackTiming(rate,num('capture')||240)?.wallInterval||0);$('play').textContent='⏸ Pause';raf=requestAnimationFrame(tick)}
 $('play').onclick=play;$('rate').onchange=()=>{if(playing){stop();play()}if(Number($('rate').value)<=.125)$('syncText').textContent= 'Frame-paced slow motion · synchronized nominal frames';else updateRange()};$('scrub').oninput=e=>syncSeek(Number(e.target.value));$('back').onclick=()=>syncSeek(Math.max(limit()[0],clock-1/(num('capture')||240)));$('next').onclick=()=>syncSeek(Math.min(limit()[1],clock+1/(num('capture')||240)));$('follow').onchange=()=>reps.forEach(paint);$('zoom').onchange=()=>reps.forEach(paint);if(typeof window!=='undefined'){window.addEventListener('resize',()=>reps.forEach(paint));reps.forEach(paint)}
 for(const r of reps){
-$('file'+r.id).onchange=e=>{const f=e.target.files[0];if(!f||scanning)return;stop();$('empty'+r.id).hidden=false;r.ctx.clearRect(0,0,r.c.width,r.c.height);$('overlay'+r.id).textContent='';r.smooth=null;loopOn=false;loopStart=loopEnd=null;selected=0;if(r.url)URL.revokeObjectURL(r.url);r.url=URL.createObjectURL(f);r.name=f.name;r.gates=null;r.scan=null;r.start=r.end=r.manualStart=r.manualEnd=null;r.events=[];r.pendingTD=null;r.coneSuggestion=null;r.gaitReason=null;r.mode=null;r.pointHistory=[];r.midOnly=false;resetEditView(r);r.center=null;r.manualFocus=false;r.manualSeed=null;r.followRecovery=null;r.posePts=null;r.poseTime=-1;r.band=null;r.scanNote=null;r.background=null;r.inferred=false;r.motionStart=null;r.lastTrackTime=null;r.rawTrack=null;r.autoSteps=null;$('t'+r.id).value='';$('name'+r.id).textContent=f.name;r.v.src=r.url;refresh()};
-r.v.addEventListener('loadeddata',()=>{$('empty'+r.id).hidden=true;if($('same').checked){const other=reps.find(x=>x!==r);if(other.gates&&confirm('Reuse the other clip’s markers? Only if the camera and markers stayed fixed.'))r.gates=structuredClone(other.gates);else $('same').checked=false}refresh();syncSeek(0);status('Video loaded. Enter gate time or analyze both.')});r.v.addEventListener('seeked',()=>{if(!scanning)paint(r)});r.v.addEventListener('error',()=>status('Rep '+r.id+' could not decode. Try H.264 MP4 in Chrome or Edge.'));
+$('file'+r.id).onchange=e=>{const f=e.target.files?.[0];if(f)openClip(r,f);e.target.value=''};
+function openClip(r,f){
+ if(scanning)return;
+ const v=r.v,ui=r.importUI;
+ if(!f.size){status('Rep '+r.id+' is empty. Download the original video to your device and select it again.');return}
+ if(playing)stop();r.v.pause();clearTimeout(r.timer);
+ const previous=r.url;
+ r.loading=true;r.loadError=false;r.stalled=false;r.file=f;
+ $('empty'+r.id).hidden=false;r.ctx.clearRect(0,0,r.c.width,r.c.height);$('overlay'+r.id).textContent='';r.smooth=null;loopOn=false;loopStart=loopEnd=null;selected=0;r.name=f.name;r.gates=null;r.scan=null;r.start=r.end=r.manualStart=r.manualEnd=null;r.events=[];r.pendingTD=null;r.coneSuggestion=null;r.gaitReason=null;r.mode=null;r.pointHistory=[];r.midOnly=false;resetEditView(r);r.center=null;r.manualFocus=false;r.manualSeed=null;r.followRecovery=null;r.posePts=null;r.poseTime=-1;r.band=null;r.scanNote=null;r.background=null;r.inferred=false;r.motionStart=null;r.lastTrackTime=null;r.rawTrack=null;r.autoSteps=null;$('t'+r.id).value='';$('name'+r.id).textContent=f.name;
+ ui.tag.hidden=true;ui.box.classList.remove('loaded');ui.box.classList.add('loading');
+ ui.thumb.getContext('2d').clearRect(0,0,320,180);
+ ui.name.textContent=f.name;
+ $('empty'+r.id).textContent='Opening '+f.name;
+ status('Opening Rep '+r.id+' · '+f.name+' ('+(f.size/1048576).toFixed(1)+' MB)…');
+ try{
+ r.url=URL.createObjectURL(f);
+ v.muted=true;v.playsInline=true;v.preload='auto';v.src=r.url;v.load();
+ if(previous)URL.revokeObjectURL(previous);
+ r.timer=setTimeout(()=>{if(!r.loading)return;r.stalled=true;ui.name.textContent='Waiting for video';$('empty'+r.id).textContent='Tap Open video to replace this clip';status('Rep '+r.id+' is still opening. Retry or choose a local H.264 MP4.');loadControls()},10000);
+ // Ask for the first decoded frame while the file selection gesture is active.
+ const token=r.url;
+ try{v.play()?.then(()=>{if(r.url===token&&r.loading)finishImport()}).catch(()=>{})}catch{}
+ }catch{importFailure()}
+ refresh()
+}
+r.openClip=f=>openClip(r,f);
+function loadControls(){
+ const loading=reps.some(x=>x.loading);
+ const available=reps.filter(ready);
+ $('resumeLoad').hidden=!reps.some(x=>x.stalled||x.loadError);
+ $('begin').disabled=loading||!available.length;
+ $('begin').textContent=loading?'Opening video…':available.length===2?'Analyze both':'Analyze video';
+ $('detect').disabled=$('preview').disabled=$('begin').disabled;
+ $('analyze').disabled=loading&&!scanning;
+}
+r.loadControls=loadControls;
+function importFailure(){
+ if(!r.loading&&!r.url)return;
+ clearTimeout(r.timer);r.loading=false;r.stalled=false;r.loadError=true;
+ const ui=r.importUI;ui.box.classList.remove('loading');ui.box.classList.remove('loaded');ui.tag.hidden=true;ui.name.textContent='Choose another video';
+ $('empty'+r.id).textContent='Could not open video';
+ const msg='Rep '+r.id+' · '+r.name+' could not open. Save the original locally or export an H.264 MP4, then select it again.';
+ if(r.url)URL.revokeObjectURL(r.url);r.url=null;status(msg);refresh();loadControls()
+}
+function finishImport(){
+ const v=r.v;if(!r.loading||v.readyState<2||!v.videoWidth||!v.videoHeight||!Number.isFinite(v.duration)||v.duration<=0)return;
+ v.pause();clearTimeout(r.timer);r.loading=false;r.stalled=false;
+ const ui=r.importUI;
+ ui.box.classList.remove('loading');ui.box.classList.add('loaded');ui.name.textContent=r.name;ui.tag.textContent='✓ '+v.duration.toFixed(2)+' s';ui.tag.hidden=false;
+ try{ui.thumb.getContext('2d').drawImage(v,0,0,320,180)}catch{}
+ $('empty'+r.id).hidden=true;
+ if($('same').checked){const other=reps.find(x=>x!==r);if(other.gates){if(confirm('Reuse the other clip’s markers? Only if the camera and markers stayed fixed.'))r.gates=structuredClone(other.gates);else $('same').checked=false}}
+ loadControls();
+ status(reps.some(x=>x.loading)?'Opening the other rep…':reps.some(x=>x.loadError)?'One clip could not open. Replace it or analyze the ready rep.':reps.every(ready)?'Both reps ready. Tap Analyze both.':'Rep '+r.id+' ready. Tap Analyze video or select another rep.');
+ refresh();syncSeek(0)
+}
+for(const event of ['loadeddata','durationchange','canplay','playing','seeked','timeupdate'])r.v.addEventListener(event,finishImport);
+r.v.addEventListener('loadedmetadata',()=>{if(r.loading&&r.v.readyState<2&&r.v.duration>0){try{r.v.currentTime=Math.min(.001,r.v.duration/2)}catch{}}finishImport()});
+r.v.addEventListener('error',()=>{if(r.v.error)importFailure()});
+
+r.v.addEventListener('seeked',()=>{if(!scanning&&!r.loading)paint(r)});
 $('t'+r.id).oninput=refresh;$('gate'+r.id).onclick=()=>{if(!ready(r)||scanning)return;stop();if(!r.mode){r.pendingTD=null;r.oldFollow=$('follow').checked;r.redo=[]} $('follow').checked=false;if(r.mode!=='confirmCones')resetEditView(r);if(r.mode==='confirmCones'){if(r.gates?.autoDetected){delete r.gates.autoDetected;delete r.gates.autoReview;delete r.gates.autoCount;r.mode=null;r.temp=null;r.coneSuggestion=null;r.pointHistory=[];resetEditView(r);$('follow').checked=true;refresh();paint(r);status('Rep '+r.id+' detected zone confirmed. Existing measurements retained.');return}r.temp={...r.coneSuggestion};finishZone(r);return}if(r.coneSuggestion||r.gates?.autoDetected){r.coneSuggestion=r.coneSuggestion||r.gates;r.mode='confirmCones';r.temp=structuredClone(r.coneSuggestion);zoneStatus();paint(r);status('Review detected lines. Tap Confirm cones if correct, or tap the actual first entry cone to edit manually.');return}r.pendingTD=null;r.pointHistory=[];r.midOnly=false;r.mode='entry1';r.temp={corners:[]};status(markerPrompt(r));$('guide').textContent='Rep '+r.id+': tap entry and exit cones at ground level, then midpoint if selected.';status('Rep '+r.id+': tap entry cone then exit cone.');paint(r);r.c.scrollIntoView({block:'center',behavior:'smooth'})};
 $('mid'+r.id).onclick=()=>{if(!ready(r)||scanning||!r.gates?.paired)return;stop();r.oldFollow=$('follow').checked;r.redo=[];r.pendingTD=null;resetEditView(r);r.pointHistory=[];r.midOnly=true;r.mode='midSingle';r.temp={...structuredClone(r.gates),midPoint:null,midCorners:null,mid:null};$('follow').checked=false;paint(r);status(markerPrompt(r))};installMarkerGestures(r);r.c.onclick=e=>{if(!ready(r)||scanning)return;if(r.mode&&(r.suppressMarkerClick||performance.now()<(r.suppressMarkerClickUntil||0)))return;const box=r.c.getBoundingClientRect(),x=(e.clientX-box.left)/box.width,y=(e.clientY-box.top)/box.height;if(r.mode&&r.zoomPick){r.zoomPick=false;r.editView=markerZoomView(r.v.videoWidth,r.v.videoHeight,r.editView,x,y,Math.min(10,(r.editView?.zoom||1)*3),true);paint(r);return}if(r.mode==='confirmCones')return;if(r.pendingTD){const z=r.crop||{x:0,y:0,w:r.v.videoWidth,h:r.v.videoHeight},p=r.pendingTD;r.pendingTD=null;if(Math.abs(p.t-r.v.currentTime)>.001){status('Frame changed; add touchdown again.');return}r.events.push({...p,x:(z.x+x*z.w)/r.v.videoWidth,y:(z.y+y*z.h)/r.v.videoHeight});refresh();status('Touchdown position recorded.');return}if(!r.mode&&!focusPick){play();return}focusPick=false;if(!r.mode){const z=r.crop||{x:0,y:0,w:r.v.videoWidth,h:r.v.videoHeight};const point=followClickPoint(r.inset,z,r.v.videoWidth,r.v.videoHeight,x,y);r.center=point;r.manualSeed={...point,t:r.v.currentTime};r.manualSeedChanged=true;r.followRecovery=null;r.manualFocus=false;r.poseTime=-1;r.posePts=null;$('follow').checked=true;initPose();paint(r);status('Rep '+r.id+' focus reset. Click the athlete in the full-frame inset to recover if needed.');return}const p=markerImagePoint(r.crop||{x:0,y:0,w:r.v.videoWidth,h:r.v.videoHeight},r.v.videoWidth,r.v.videoHeight,x,y);r.redo=[];nextZonePoint(r,p);};
 }
@@ -246,7 +316,7 @@ function inferSharedGate(){
  if(!source||!dest||!matchingBackground(source.background,dest.background))return false;
  dest.gates={...source.gates};dest.inferred=true;dest.scan=scanSummary(findRunTrack(dest.rawTrack||dest.scan.track,Math.sign(dest.gates.exit-dest.gates.entry)),dest.gates);dest.start=dest.scan.entry;dest.end=dest.scan.exit;return true;
 }
-$('analyze').onclick=async()=>{if(scanning){stopScan=true;return}const chosen=reps.filter(r=>r.url);if(!chosen.length){showView('compare');return status('Choose at least one video.')}if(!showView('compare'))return;if(chosen.some(r=>r.mode))return status('Finish or confirm marker selection before analyzing.');if(!chosen.every(ready)){const missing=reps.filter(r=>!ready(r)&&r.url);await Promise.all(missing.map(async r=>{try{await Promise.race([r.v.play(),new Promise(resolve=>setTimeout(resolve,1500))]);r.v.pause()}catch{}}));if(!chosen.every(ready)){previewOnly=false;return fail('Wait for the selected videos to load. If decoding fails, choose an H.264 MP4.')} }if($('same').checked){const x=reps.find(r=>r.gates);if(x)for(const r of chosen)if(!r.gates)r.gates={...x.gates}}if(!ratio())status('Frame rates not confirmed: tracking can run, but video timing will remain unavailable.');openStudio();startBusy(chosen);stop();loopOn=false;loopEnd=loopStart=null;
+$('analyze').onclick=async()=>{if(scanning){stopScan=true;return}if(reps.some(r=>r.loading))return status('Wait for clips to finish opening.');const chosen=reps.filter(r=>r.url&&!r.loadError);if(!chosen.length){showView('compare');return status('Choose at least one video.')}if(!showView('compare'))return;if(chosen.some(r=>r.mode))return status('Finish or confirm marker selection before analyzing.');if(!chosen.every(ready)){const missing=reps.filter(r=>!ready(r)&&r.url);await Promise.all(missing.map(async r=>{try{await Promise.race([r.v.play(),new Promise(resolve=>setTimeout(resolve,1500))]);r.v.pause()}catch{}}));if(!chosen.every(ready)){previewOnly=false;return fail('Wait for the selected videos to load. If decoding fails, choose an H.264 MP4.')} }if($('same').checked){const x=reps.find(r=>r.gates);if(x)for(const r of chosen)if(!r.gates)r.gates={...x.gates}}if(!ratio())status('Frame rates not confirmed: tracking can run, but video timing will remain unavailable.');openStudio();startBusy(chosen);stop();loopOn=false;loopEnd=loopStart=null;
 const backup=chosen.map(r=>Object.fromEntries(['autoSteps','gaitReason','scan','start','end','rawTrack','background','gates','motionStart','manualSeed','coneSuggestion','followRecovery','band','scanNote'].map(k=>[k,r[k]])));
 const restore=()=>chosen.forEach((r,i)=>Object.assign(r,backup[i]));for(const r of chosen){r.autoSteps=null;r.gaitReason=null}scanning=true;stopScan=false;$('follow').checked=true;if(!previewOnly&&$('setupLevel').value==='detail')initPose();$('analyze').textContent='Stop analysis';$('progress').hidden=false;$('progress').value=0;try{for(const [index,r] of chosen.entries()){if(stopScan)break;await scanRep(r,index);if(!stopScan)$('bar'+r.id).value=1}if(previewOnly&&!stopScan){
  for(const r of chosen){
@@ -339,7 +409,7 @@ const q=s=>document.querySelector(s),panel=r=>r.c.closest('.panel'),controls=q('
 $('viewSetup').append($('dataPanel'));
 $('screenHome').append($('screens'));
 $('studio').append(controls);
-for(const r of reps)document.body.append(r.v);
+for(const r of reps){document.body.append(r.v);r.v.setAttribute('aria-hidden','true')}
 const session=$('sessionType').closest('label'),same=$('same').closest('label'),distance=$('distance').closest('label');
 $('sessionHome').append(session,distance);$('sameHome').append(same);
 $('prefs').append(q('.followLabel'),$('zoom').closest('label'),$('overlays').closest('label'));
@@ -373,7 +443,14 @@ for(const id of ['setupLevel','sessionType','fps','capture','rate','zoom','follo
  input.addEventListener('change',()=>{try{localStorage.setItem(key,JSON.stringify(input[prop]))}catch{}
  if(['setupLevel','sessionType'].includes(id))mode();if(id==='overlays')reps.forEach(paint)})
 }
-$('both').onchange=e=>{Array.from(e.target.files).slice(0,2).forEach((f,i)=>$('file'+reps[i].id).onchange({target:{files:[f]}}));e.target.value=''};
+function watchPicker(picker,label){
+ let previous='';
+ picker.onclick=()=>{previous=$('loadNote').textContent;status(label+' · Waiting for your device. Large videos may take time to prepare. If nothing appears, try a copy saved in Files.')};
+ picker.addEventListener('cancel',()=>status(previous))
+}
+watchPicker($('both'),'Select videos');
+$('both').onchange=e=>{const files=Array.from(e.target.files);e.target.value='';files.slice(0,2).forEach((f,i)=>reps[i].openClip(f))};
+$('resumeLoad').onclick=()=>{for(const r of reps)if(r.stalled||r.loadError)r.openClip(r.file)};
 $('begin').onclick=()=>{$('analyze').click()};
 $('detect').onclick=()=>{if(!reps.some(ready))return status('Choose a video first.');previewOnly=true;$('analyze').click()};
 $('preview').onclick=()=>{if(!reps.some(ready))return status('Select a video first.');openStudio();edit(reps.find(ready))};
@@ -404,7 +481,7 @@ function edit(r){if(!ready(r))return;openStudio();$('gate'+r.id).click()}
 function dashboard(a,b){
  const pair=[a,b];for(const r of reps){const info=$('info'+r.id);if(info)info.textContent=r.url?'Rep '+r.id+' · '+r.name+' · '+$('zone'+r.id).textContent:''}
 $('saveSteps').disabled=$('exportSteps').disabled;
- $('begin').disabled=!reps.some(ready);$('begin').textContent=reps.every(ready)?'Analyze both':'Analyze video';
+ reps[0].loadControls?.();
  $('zoneHelp').hidden=!started||!reps.some(r=>ready(r)&&!r.gates);
 $('preview').disabled=$('detect').disabled=$('begin').disabled;
 if(!scanning)$('analyze').textContent=reps.every(ready)?'Analyze both':'Analyze';
@@ -440,11 +517,12 @@ function editorUI(r,shown){
 for(const r of reps){
  const id=r.id,card=panel(r),file=$('file'+id),box=el('div',$('selects'),'','slot'),thumb=el('canvas',box),name=el('small',box,'Choose video');
  box.prepend(el('b',box,'Rep '+id));thumb.width=320;thumb.height=180;
- const btn=el('button',box,'+');btn.setAttribute('aria-label','Choose Rep '+id);btn.onclick=()=>file.click();
+ const tag=el('span',box,'','readyTag');tag.hidden=true;r.importUI={box,name,thumb,tag};
+ el('span',box,'+','plus');const picker=el('input',box);picker.type='file';picker.accept='video/*,.mov,.mp4,.webm';picker.setAttribute('aria-label','Choose Rep '+id);picker.onchange=file.onchange;watchPicker(picker,'Rep '+id);watchPicker(file,'Rep '+id);
  const info=el('p',$('viewMetrics'));info.id='info'+id;
  const row=el('div',$('zoneControls'),'','row');el('b',row,'Rep '+id);el('button',row,'Choose video').onclick=()=>file.click();el('button',row,'Edit zone').onclick=()=>edit(r);
- r.v.addEventListener('loadeddata',()=>{thumb.getContext('2d').drawImage(r.v,0,0,320,180);name.textContent=r.name;box.classList.add('loaded');file.value='';refresh()});
- r.v.addEventListener('error',()=>{name.textContent='Decode failed';box.classList.remove('loaded');file.value='';fail('Rep '+id+' could not load. Choose another file or use an H.264 MP4.')});
+
+
  const gate=$('gate'+id),original=gate.onclick;
  gate.onclick=()=>{if(r.gates?.paired&&!r.gates.autoDetected&&!r.mode){stop();r.oldFollow=$('follow').checked;$('follow').checked=false;r.redo=[];r.pointHistory=[];r.temp=structuredClone(r.gates);r.mode='reviewZone';resetEditView(r);paint(r)}else original()};
  $('adjust'+id).onclick=()=>gate.click();
