@@ -89,16 +89,48 @@ video{display:block;position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01
 .phaseCol button{padding:2px;font-size:12px;display:block;width:100%;background:#101317}
 .phaseCol img{display:block;width:100%;border-radius:7px;margin-bottom:3px}
 .phaseCol span{background:#0c0f13;padding:4px;border-radius:5px}
+@media(min-width:721px) and (max-width:930px){.playbackButtons{gap:4px}.playbackButtons>*{padding:5px;font-size:13px}}
+#snapshot{display:flex;gap:6px;align-items:center;justify-content:center;color:var(--lime);min-width:36px}
+#markup{width:min(98vw,1450px);max-width:98vw;max-height:98dvh;padding:12px;background:#101419;color:white;border:1px solid var(--border);overscroll-behavior:contain}
+#markup::backdrop{background:#050709ed}
+#shotTools{margin:8px 0}
+#shotTools [aria-pressed=true]{background:var(--lime);color:#111}
+#shotCanvas{display:block;margin:8px auto;max-width:100%;max-height:calc(100dvh - 230px);width:auto;height:auto;touch-action:none;cursor:crosshair;border-radius:6px}
+#shotHint{font-size:14px;color:var(--lime)}
+#markup small{color:var(--soft);font-size:12px}
+@media(min-width:721px){#trackbar{margin-right:360px}}
+@media(min-width:1040px){#trackbar{margin-right:453px}}
+@media(max-width:1039px){#snapshot span,#keyHelp{display:none}}
+@media(max-width:720px) and (orientation:portrait){
+ #scrub{grid-column:1/6}#clock{grid-column:6}#snapshot{grid-column:7;grid-row:1}#trackbar{margin-right:30%}
+}
+@media(max-width:720px),(max-height:540px){
+ #markup{padding:8px}#markup .row{gap:4px}#markup :is(select,button){min-height:36px;padding:5px 8px;font-size:13px}
+ #shotCanvas{max-height:max(44dvh,calc(100dvh - 254px))}#shotHint{font-size:12px}
+}
 </style></head><body><header><div><h1><svg width="30" height="24" viewBox="0 0 30 24" fill="currentColor" aria-hidden="true"><path d="M1 21 12 3h5L6 21zm8 0L20 3h9l-3 5h-4l-8 13zm9 0 6-10h5l-6 10z"/></svg>Sprint Lab</h1><div class="muted appSubtitle">Sprint Performance Analysis</div></div><div class="analyzeBlock"><button class="primary" id="analyze">Analyze both</button><div id="topStatus" class="note" style="max-width:300px">Open two videos</div></div></header>
 <main><div id="viewCompare" class="appView"><section id="start"><div class="row spread"><h2>New session</h2><label class="file">Select both<input id="both" type="file" multiple accept="video/*,.mov,.mp4"></label></div><div id="selects"></div><div id="config"><div id="sessionHome"></div><div class="modes"><button data-mode="basic">Basic <small>4 cones · fly + steps</small></button><button data-mode="detail">Detailed <small>6 cones · splits & steps</small></button></div><div id="diagram"></div><div id="sameHome"></div><button id="begin" class="primary">Analyze timing + steps</button><div class="row spread"><button id="detect">Review auto cones</button><button id="preview">Preview &amp; calibrate</button></div><button id="resumeLoad" hidden>Retry opening video</button><p id="loadNote" role="status"></p></div></section><div id="studio"><div id="summaryHead"><h2 id="quickTitle"></h2><button id="gateTimesLink">Gate times</button><button id="openMetrics">All metrics ›</button></div><div id="screenHome"></div><div id="quickDelta"></div><div id="stepReturn" class="panel stepReturn" hidden><span id="stepPreview"></span><button id="returnSteps">Back to steps</button></div><section class="pair" id="screens">
 <div class="panel"><div class="row spread"><h2>Rep A</h2><label class="file">Open video<input id="fileA" type="file" accept="video/*,.mov,.mp4,.webm"></label></div><div class="stage"><b class="badge">Rep A</b><span class="overlay" id="overlayA"></span><canvas id="cA" width="960" height="540"></canvas><div class="empty" id="emptyA"><b>First rep</b>Select your training footage</div><video id="vA" muted playsinline preload="auto"></video></div><div class="numbers"><strong id="quickTimeA">—</strong> s <span><b id="quickSpeedA">—</b> m/s</span><small id="quickSourceA"></small></div><button class="fixTime" hidden id="fixA">Edit crossings</button><div class="markerTools" id="markerToolsA" hidden><button id="zoomEditA">Zoom in</button><button id="fullEditA">Full view</button><button id="undoPointA" title="Undo last selected cone" disabled>↶ Undo point</button><button id="saveZoneA" class="primary" hidden>Save markers</button><button id="redoA">Redo</button><button id="prevPointA">Previous</button><button id="resetA">Reset</button><button id="adjustA">Adjust manually</button><small id="editMagA">1×</small><button id="cancelEditA" style="margin-left:auto">Cancel edit</button><p class="editPrompt" id="editPromptA"></p></div><div class="repMeta"><span class="filename" id="nameA">No video</span><small id="zoneBadgeA" class="zoneBadge">No clip</small></div><div class="row spread"><button class="markerButton" id="gateA" hidden>Set 10 m zone</button><button id="midA" class="markerButton" hidden>Set midpoint</button><div class="repDiagnostics"><small id="alignA">Clip start</small><small id="viewA">Original view</small><small id="timeA">0.000 s</small></div></div><p id="zoneA" class="zoneHint" hidden></p></div>
 <div class="panel"><div class="row spread"><h2>Rep B</h2><label class="file">Open video<input id="fileB" type="file" accept="video/*,.mov,.mp4,.webm"></label></div><div class="stage"><b class="badge">Rep B</b><span class="overlay" id="overlayB"></span><canvas id="cB" width="960" height="540"></canvas><div class="empty" id="emptyB"><b>Second rep</b>Select another training rep</div><video id="vB" muted playsinline preload="auto"></video></div><div class="numbers"><strong id="quickTimeB">—</strong> s <span><b id="quickSpeedB">—</b> m/s</span><small id="quickSourceB"></small></div><button class="fixTime" hidden id="fixB">Edit crossings</button><div class="markerTools" id="markerToolsB" hidden><button id="zoomEditB">Zoom in</button><button id="fullEditB">Full view</button><button id="undoPointB" title="Undo last selected cone" disabled>↶ Undo point</button><button id="saveZoneB" class="primary" hidden>Save markers</button><button id="redoB">Redo</button><button id="prevPointB">Previous</button><button id="resetB">Reset</button><button id="adjustB">Adjust manually</button><small id="editMagB">1×</small><button id="cancelEditB" style="margin-left:auto">Cancel edit</button><p class="editPrompt" id="editPromptB"></p></div><div class="repMeta"><span class="filename" id="nameB">No video</span><small id="zoneBadgeB" class="zoneBadge">No clip</small></div><div class="row spread"><button class="markerButton" id="gateB" hidden>Set 10 m zone</button><button id="midB" class="markerButton" hidden>Set midpoint</button><div class="repDiagnostics"><small id="alignB">Clip start</small><small id="viewB">Original view</small><small id="timeB">0.000 s</small></div></div><p id="zoneB" class="zoneHint" hidden></p></div>
 </section>
-<section class="panel controls"><div id="trackbar"></div><div class="row playbackButtons"><button id="play">▶ Play</button><button id="back" title="Previous nominal frame">− Frame</button><button id="next" title="Next nominal frame">+ Frame</button><select id="rate" aria-label="Speed"><option value=".015625">1/64×</option><option value=".03125">1/32×</option><option value=".0625">1/16×</option><option value=".125">1/8×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option></select><input id="scrub" type="range" min="0" max="1" step=".001" value="0" aria-label="Linked timeline"><span class="clock" id="clock">0.000 s</span></div><div class="row spread playbackOptions"><small id="syncText">Synchronized playback</small><div class="row optionButtons"><label class="note followLabel"><input type="checkbox" id="follow" checked> Follow zoom</label><label class="note">Zoom <select id="zoom"><option value="2">2×</option><option value="3" selected>3×</option><option value="4">4×</option><option value="5">5×</option></select></label><button id="full">Fullscreen</button><button id="extras">More</button><button id="openReview" class="secondary">Review</button></div></div><div id="more" hidden><button id="entry">Gate entry</button><button id="exit">Gate exit</button><button id="inMark">Set in</button><button id="outMark">Set out</button><button id="loop">Loop off</button><span id="loopRange"></span><button id="focus">Refocus</button><label><input type="checkbox" id="overlays" checked> Overlays</label></div><progress id="progress" max="1" value="0" hidden></progress><div class="row spread"><p id="status" class="status" role="status">Upload two clips or enter timing gate results.</p><button id="copyGates" hidden>Same camera? Share gate positions</button></div></section>
+<section class="panel controls"><div id="trackbar"></div><div class="row playbackButtons"><button id="play">▶ Play</button><button id="back" title="Previous nominal frame">− Frame</button><button id="next" title="Next nominal frame">+ Frame</button><select id="rate" aria-label="Speed"><option value=".015625">1/64×</option><option value=".03125">1/32×</option><option value=".0625">1/16×</option><option value=".125">1/8×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option></select><input id="scrub" title="← / → one frame · Shift + arrow ten frames" type="range" min="0" max="1" step=".001" value="0" aria-label="Linked timeline"><span class="clock" id="clock">0.000 s</span><button id="snapshot" aria-label="Screenshot and measure angles" title="Screenshot and measure angles"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="1.9" fill="none" aria-hidden="true"><path d="M3 6.5h4L9 4h6l2 2.5h4a1 1 0 0 1 1 1V19H2V7.5a1 1 0 0 1 1-1Z"/><circle cx="12" cy="12.5" r="4"/></svg><span>Screenshot</span></button></div><div class="row spread playbackOptions"><small id="syncText">Synchronized playback</small><small id="keyHelp">← → 1 frame · Shift + ← → 10 frames</small><div class="row optionButtons"><label class="note followLabel"><input type="checkbox" id="follow" checked> Follow zoom</label><label class="note">Zoom <select id="zoom"><option value="2">2×</option><option value="3" selected>3×</option><option value="4">4×</option><option value="5">5×</option></select></label><button id="full">Fullscreen</button><button id="extras">More</button><button id="openReview" class="secondary">Review</button></div></div><div id="more" hidden><button id="entry">Gate entry</button><button id="exit">Gate exit</button><button id="inMark">Set in</button><button id="outMark">Set out</button><button id="loop">Loop off</button><span id="loopRange"></span><button id="focus">Refocus</button><label><input type="checkbox" id="overlays" checked> Overlays</label></div><progress id="progress" max="1" value="0" hidden></progress><div class="row spread"><p id="status" class="status" role="status">Upload two clips or enter timing gate results.</p><button id="copyGates" hidden>Same camera? Share gate positions</button></div></section>
 </div><section id="reviewPanel" class="panel" hidden><div class="row spread"><h2>Manual verification</h2><button id="closeReview">Done</button></div><div class="settings"><p class="note">Select the rep, scrub its own timeline if needed, and mark the same anatomical reference at each gate. Mark touchdown and toe-off only where visible.</p><div class="row"><label>Rep <select id="active"><option>A</option><option>B</option></select></label><input id="solo" type="range" min="0" max="1" step=".001" value="0" aria-label="Selected rep time"><span id="soloClock" class="clock">0.000 s</span></div><div class="row"><button id="markStart">Mark gate entry</button><button id="markEnd">Mark gate exit</button><button id="clearMarked">Clear marks</button></div><div class="row"><select id="eventType" aria-label="Gait event"><option value="L-TD">Left touchdown</option><option value="L-TO">Left toe-off</option><option value="R-TD">Right touchdown</option><option value="R-TO">Right toe-off</option></select><button id="markEvent">Add event</button><label><input type="checkbox" id="pickTD"> Tap shoe at touchdown for step length</label><button id="undo">Undo event</button></div><div id="eventList" class="note"></div></div></section><section id="zoneHelp" hidden><b>Set the measured sprint zone</b><p id="zoneMessage">Analyze both to detect the 10 m zone automatically. Use manual markers if needed.</p></section></div><div id="viewMetrics" class="appView" hidden><section class="panel metricsPanel"><div class="row spread"><h2>Performance comparison</h2><button id="export">Export CSV</button></div><div id="totals"></div><div class="feedback"><b id="headline">Waiting for comparable results</b><p id="feedback">Enter both gate times for an immediate performance comparison, or analyze two fixed-camera videos.</p></div><div class="tablewrap"><table><thead><tr><th>Measurement</th><th>Rep A</th><th>Rep B</th><th>B − A</th></tr></thead><tbody id="metrics"></tbody></table></div><p class="note">Electronic times are optional. Four-cone ground-plane calibration estimates the runner's centerline crossing times. Athlete should run midway between the paired cones; torso parallax still limits accuracy. Step estimates are provisional unless manually verified. No force or joint-load measurements are inferred.</p></section>
 </div><div id="viewSteps" class="appView" hidden><section class="stepActions"><strong>Steps</strong><span>Analyze runs timing + automatic foot detection</span></section><div id="stepDock"></div><div id="stepReports" role="status"><small id="reportA"></small><small id="reportB"></small></div><div id="timeline"></div><div id="stepInfo"></div><div id="strideOverview" hidden></div><section class="panel stepsPanel"><div class="row spread"><h2>Step details</h2><button id="events">Edit events</button><button id="exportSteps" disabled>Export steps CSV</button></div><p id="stepNote" class="note">Analyze both clips to detect steps. Only complete touchdown-to-touchdown intervals are listed.</p><div class="tablewrap"><table><thead><tr><th>Step / starting foot</th><th>Step velocity<br><small>m/s</small></th><th>Frequency<br><small>Hz</small></th><th>Step length<br><small>m</small></th><th>Contact<br><small>ms</small></th><th>Flight<br><small>ms</small></th><th>Step time<br><small>ms</small></th></tr></thead><tbody id="stepRows"></tbody></table></div><p class="note" id="stepDetail">Select a step to view both touchdown frames. A/B pairs detected intervals in chronological order; missed contacts can shift the pairing. The same row need not represent the same foot or distance. Velocity is step length divided by step time, not instantaneous body velocity.</p></section></div><div id="viewSetup" class="appView" hidden><section class="panel mobileSetup"><h2>Session &amp; calibration</h2><div id="setupHome"></div><label>Analysis mode <select id="setupLevel"><option value="basic">Basic · 4 cones</option><option value="detail">Detailed · 6 cones</option></select></label><div id="zoneControls"></div><div class="row spread"><label>Session <select id="sessionType"><option value="fly">Sprint fly · 10 m</option><option value="approach">Approach · 10 m ending 1 m before board</option><option value="custom">Custom distance</option></select></label></div><label><input type="checkbox" id="same"> Same fixed camera for both reps — share marker positions</label><p id="mobileGuide" class="mobileGuide">Place two matching-color cones across the running lane at each end of the measured zone. Tap Analyze both for auto detection. Film side-on with the phone held still. Portrait playback shows two tall athlete-follow views; rotate for the wide view.</p></section><section class="panel gateTimesPanel"><h2>Electronic timing (optional)</h2><div class="row gateTimes"><label>Rep A (s) <input id="tA" type="number" min=".001" step=".001" placeholder="Optional"></label><label>Rep B (s) <input id="tB" type="number" min=".001" step=".001" placeholder="Optional"></label></div><p class="note">Electronic gate times override video estimates. Video timing still aligns the playback.</p></section><section class="panel"><h2>Advanced settings</h2><details><summary>Session and camera settings</summary><div class="settings"><div class="row"><label hidden><input type="checkbox" id="useMid"> Two midpoint cones / 6-cone setup</label><label id="boardOption" hidden><input type="checkbox" id="useBoard"> Mark takeoff board for optional end-to-board split</label></div><div class="row"><label>Fly distance (m) <input id="distance" type="number" min=".1" step=".1" value="10"></label><label>Encoded FPS <input id="fps" type="number" min="1" value="240"></label><label>Capture FPS <input id="capture" type="number" min="1" value="240"></label></div><p class="note">Defaults match your original 240 fps video. Set both values the same for normal-speed clips. For a constant slow-motion export, use the actual encoded and capture FPS. Both reps share these settings.</p><div class="row"><button id="preset" hidden>Legacy reference-camera layout</button></div><p id="guide" class="note">Set markers: click the ground-level entry cone/gate, exit cone/gate, middle cone (optional), board (approach only), then the athlete’s torso-height lane. Shared framing allows one setup for both. IMG_4340 and IMG_4341 each have their own approximate preset. Other clips require gate setup or electronic timing.</p></div></details>
 <button id="openReviewSetup" class="secondary">Manual video verification</button>
-<details><summary>Method and limitations</summary><p class="note">Playback uses a clean zoomed crop without a skeleton. Internal landmarks may assist tracking and provisional events. Click the runner’s torso to reset tracking. Auto detection finds persistent orange, yellow or blue cone candidates and checks paired geometry against athlete crossings. It cannot establish the physical distance from pixels alone. Ambiguous candidates require review or manual calibration. Automatic analysis tracks foreground motion over the full clip and interpolates marker crossings; it attempts a finer nominal scan around the boundaries. Gait estimates use internal pose landmarks. Four ground-level cone bases define a planar homography; touchdown length uses inverse projection. Fly time uses the projected lane center and tracked athlete horizontal position, not a full 3D reconstruction. A fixed, approximately side-on camera and centered running line are required. Requires one moving athlete, fixed camera and stable lighting. It is not electronic timing and can fail with shadows, camera movement or other people. Browser seeking is nominal. Manual step timing is based on consecutive alternating touchdowns and exactly one matching toe-off between them. Flight and contact data are not displayed without these observations. All footage stays in your browser.</p></details></section></div><section id="dataPanel" class="panel"><h2>Playback &amp; data</h2><div id="prefs"></div><div class="row"><button id="saveData">Metrics CSV</button><button id="saveSteps">Steps CSV</button><button id="clearScan">Clear analysis</button><button id="restart">New session</button></div></section></main><dialog id="timing" aria-labelledby="timingTitle">
+<details><summary>Method and limitations</summary><p class="note">Playback uses a clean zoomed crop without a skeleton. Internal landmarks may assist tracking and provisional events. Click the runner’s torso to reset tracking. Auto detection finds persistent orange, yellow or blue cone candidates and checks paired geometry against athlete crossings. It cannot establish the physical distance from pixels alone. Ambiguous candidates require review or manual calibration. Automatic analysis tracks foreground motion over the full clip and interpolates marker crossings; it attempts a finer nominal scan around the boundaries. Gait estimates use internal pose landmarks. Four ground-level cone bases define a planar homography; touchdown length uses inverse projection. Fly time uses the projected lane center and tracked athlete horizontal position, not a full 3D reconstruction. A fixed, approximately side-on camera and centered running line are required. Requires one moving athlete, fixed camera and stable lighting. It is not electronic timing and can fail with shadows, camera movement or other people. Browser seeking is nominal. Manual step timing is based on consecutive alternating touchdowns and exactly one matching toe-off between them. Flight and contact data are not displayed without these observations. All footage stays in your browser.</p></details></section></div><section id="dataPanel" class="panel"><h2>Playback &amp; data</h2><div id="prefs"></div><div class="row"><button id="saveData">Metrics CSV</button><button id="saveSteps">Steps CSV</button><button id="clearScan">Clear analysis</button><button id="restart">New session</button></div></section></main>
+<dialog id="markup" aria-labelledby="shotTitle">
+<div class="row spread"><h2 id="shotTitle">Frame review</h2><div class="row"><button id="shotSave" class="primary">Save PNG</button><button id="shotClose">Close</button></div></div>
+<div id="shotTools" class="row">
+<select id="shotView" aria-label="Visible reps"><option value="both">Both reps</option><option value="A">Rep A</option><option value="B">Rep B</option></select>
+<button id="shotLine">Line</button><button id="shotAngle">Angle</button>
+<select id="shotColor" aria-label="Drawing color"><option value="#c2ff44">Lime</option><option value="#59cfff">Blue</option><option value="#ff9a52">Orange</option><option value="#ffffff">White</option></select>
+<button id="shotUndo">Undo</button><button id="shotRedo">Redo</button><button id="shotClear">Clear</button>
+</div>
+<div id="shotHint" role="status"></div>
+<canvas id="shotCanvas" aria-label="Frozen video for line and angle annotations"></canvas>
+<small>Drag a point to adjust it. Angles are 2D projections. Camera perspective can change the apparent angle. Save before closing.</small>
+</dialog>
+<dialog id="timing" aria-labelledby="timingTitle">
 <div><h2 id="timingTitle"></h2><canvas id="gateFrame" width="960" height="540"></canvas></div>
 <div><p id="gateTip"></p><input aria-label="Rep video position" type="range" min="0" step="0.0001" id="gateSlider">
 <div class="row"><button id="priorFrame">− Frame</button><output id="gateClock"></output><button id="laterFrame">+ Frame</button></div>
@@ -473,7 +505,25 @@ if(a.cadence!=null&&b.cadence!=null)$('feedback').textContent+=(a.estimated||b.e
 for(const r of reps){$('align'+r.id).textContent=r.manualStart!=null?'Manually aligned':r.start!=null?(r.inferred?'Gate alignment inferred · verify':'Visually aligned (estimate)'):referenceZone(r)?'Reference near-entry frame · approximate':r.motionStart!=null?'Aligned to first motion, not gate':r.gates?'Gate projection set':'Clip start';paint(r)}
 if(typeof window!=='undefined')dashboard(a,b);const r=active();$('solo').max=ready(r)?r.v.duration:1;$('solo').value=ready(r)?r.v.currentTime:0;$('soloClock').textContent=fmt(r.v.currentTime||0,3)+' s';$('eventList').textContent='Rep '+r.id+' · Entry '+fmt(r.manualStart,3)+' · Exit '+fmt(r.manualEnd,3)+' · '+r.events.map(e=>e.foot+' '+e.type+' @ '+fmt(e.t,3)).join(' | ')}
 $('export').onclick=()=>{const quote=x=>'"'+String(x??'').replaceAll('"','""')+'"';const lines=['rep,filename,fly_distance_m,split_s,speed_m_s,source,calibration,midpoint_source,visual_first_half_s,visual_second_half_s,end_marker_to_board_s,frequency_hz,step_length_m,contact_ms,flight_ms,step_intervals,contact_intervals,step_source',...reps.map(r=>{const m=measure(r);return [r.id,r.name,num('distance'),m.source==='Coarse reference frames'?fmt(m.time,2):m.time,m.source==='Coarse reference frames'?fmt(m.speed,1):m.speed,m.source,m.calibration,m.midSource,m.half1,m.half2,m.boardTime,m.cadence,m.stepLength,m.gct,m.flight,m.n,m.contactN,m.estimated?'Provisional pose events':m.n?'Manual events':'Not measured'].map(quote).join(',')})];const blob=new Blob([lines.join('\r\n')],{type:'text/csv'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='Sprint_Lab_comparison.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),30000)};
-document.addEventListener('keydown',e=>{if($('timing').open||['INPUT','SELECT','BUTTON'].includes(e.target.tagName)||scanning)return;if(e.code==='Space'){e.preventDefault();play()}else if(e.key==='ArrowLeft'){e.preventDefault();$('back').click()}else if(e.key==='ArrowRight'){e.preventDefault();$('next').click()}});
+function timelineKeys(e){
+ if(scanning||e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.target.isContentEditable)return;
+ const dir=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+ if($('timing').open){
+  if(dir&&(e.target===$('gateSlider')||!['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))){
+   e.preventDefault();timingSeek(+$('gateSlider').value+dir*(e.shiftKey?10:1)/(num('fps')||240))
+  }
+  return
+ }
+ if($('markup').open||$('busy').open||$('failure').open||!['compare','steps'].includes(currentView)||reps.some(r=>r.mode)||!reps.some(ready))return;
+ if(e.target!==$('scrub')&&['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;
+ if(dir){
+  e.preventDefault();cancelAnimationFrame(scrubFrame);
+  const [lo,hi]=limit(),base=e.target===$('scrub')&&Math.abs(Number(e.target.value)-clock)>.001?Number(e.target.value):clock;
+  syncSeek(Math.max(lo,Math.min(hi,base+dir*(e.shiftKey?10:1)/(num('capture')||240))))
+ }else if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();play()}
+}
+document.addEventListener('keydown',timelineKeys);
+
 if(typeof document.querySelectorAll==='function'){for(const b of document.querySelectorAll('#workspaceNav button'))b.onclick=()=>showView(b.dataset.view);$('openMetrics').onclick=()=>showView('metrics');$('gateTimesLink').onclick=()=>showView('setup');$('returnSteps').onclick=()=>showView('steps');const openReview=()=>{if(!showView('compare'))return;$('reviewPanel').hidden=!$('reviewPanel').hidden;if(!$('reviewPanel').hidden)$('reviewPanel').scrollIntoView({block:'nearest',behavior:'smooth'})};$('openReview').onclick=openReview;$('openReviewSetup').onclick=()=>{if(showView('compare')){$('reviewPanel').hidden=false;$('reviewPanel').scrollIntoView({block:'nearest',behavior:'smooth'})}};$('closeReview').onclick=()=>{$('reviewPanel').hidden=true;window.scrollTo({top:0,behavior:'smooth'})};}
 let selected=0,loopOn=false,loopStart=null,loopEnd=null,focusPick=false,previewOnly=false,started=false;
 const el=(tag,parent,txt='',cls='')=>{const e=document.createElement(tag);e.textContent=txt;e.className=cls;parent.append(e);return e};
@@ -790,6 +840,144 @@ $('markTiming').onclick=()=>{
 mode();route('compare');
 
 refresh();
+function shotDegrees(a,b,c){
+ const x=a.x-b.x,y=a.y-b.y,u=c.x-b.x,v=c.y-b.y;
+ if(!Math.hypot(x,y)||!Math.hypot(u,v))return null;
+ return Math.atan2(Math.abs(x*v-y*u),x*u+y*v)*180/Math.PI
+}
+{
+ const modal=$('markup'),board=$('shotCanvas'),ctx=board.getContext('2d'),H=900,head=62;
+ let frames=[],visible=[],marks=[],pending=[],undo=[],redo=[],tool='angle',drag=null;
+ function remember(state=marks){undo.push(state);if(undo.length>80)undo.shift();redo=[]}
+ function hint(){
+  $('shotLine').setAttribute('aria-pressed',String(tool==='line'));
+  $('shotAngle').setAttribute('aria-pressed',String(tool==='angle'));
+  $('shotHint').textContent=tool==='line'?(pending.length?'Tap the end point.':'Tap two points or drag to draw a line.'):['Tap three points · start → joint → end','Tap the joint where the two lines meet.','Tap the end of the second line.'][pending.length];
+  $('shotUndo').disabled=!pending.length&&!undo.length;$('shotRedo').disabled=!!pending.length||!redo.length;
+  $('shotClear').disabled=!marks.some(m=>visible.some(f=>f.id===m.id))&&!pending.length;
+  $('shotSave').disabled=!!pending.length||!!drag
+ }
+ function render(){
+  ctx.fillStyle='#101419';ctx.fillRect(0,0,board.width,board.height);
+  for(const f of visible){
+   ctx.save();ctx.translate(f.left,0);
+   ctx.fillStyle=f.id==='A'?'#65baff':'#ffa566';ctx.font='bold 31px system-ui';ctx.fillText('Rep '+f.id+'   ·   '+f.time+' s media',16,42,f.w-32);
+   ctx.translate(0,head);ctx.drawImage(f.image,0,0);
+   ctx.beginPath();ctx.rect(0,0,f.w,H);ctx.clip();
+   for(const m of [...marks,...(pending.length?[{id:pending[0].id,points:pending,color:$('shotColor').value}]:[])]){
+    if(m.id!==f.id)continue;
+    const [a,b,c]=m.points,deg=c?shotDegrees(a,b,c):null;
+    ctx.beginPath();ctx.moveTo(a.x,a.y);if(b)ctx.lineTo(b.x,b.y);if(c)ctx.lineTo(c.x,c.y);
+    if(deg!=null){
+     const start=Math.atan2(a.y-b.y,a.x-b.x),end=Math.atan2(c.y-b.y,c.x-b.x),delta=Math.atan2(Math.sin(end-start),Math.cos(end-start)),radius=Math.min(58,Math.hypot(a.x-b.x,a.y-b.y)*.5,Math.hypot(c.x-b.x,c.y-b.y)*.5);
+     ctx.moveTo(b.x+radius*Math.cos(start),b.y+radius*Math.sin(start));ctx.arc(b.x,b.y,radius,start,start+delta,delta<0)
+    }
+    ctx.lineJoin='round';ctx.strokeStyle='#000b';ctx.lineWidth=10;ctx.stroke();ctx.strokeStyle=m.color;ctx.lineWidth=6;ctx.stroke();
+    for(const p of m.points){ctx.beginPath();ctx.arc(p.x,p.y,10,0,2*Math.PI);ctx.fillStyle=m.color;ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#101419';ctx.stroke()}
+    if(deg!=null){
+     const tx=Math.max(4,Math.min(f.w-153,b.x+24)),ty=b.y<85?b.y+20:b.y-78;
+     ctx.fillStyle='#080b10ed';ctx.fillRect(tx,ty,149,54);ctx.fillStyle=m.color;ctx.font='bold 37px system-ui';ctx.fillText(deg.toFixed(1)+'°',tx+9,ty+40,132)
+    }
+   }
+   ctx.restore()
+  }
+  hint()
+ }
+ function layout(){
+  pending=[];drag=null;visible=frames.filter(f=>$('shotView').value==='both'||$('shotView').value===f.id);
+  let left=0;for(const f of visible){f.left=left;left+=f.w+10}
+  board.width=left-10;board.height=H+head;render()
+ }
+ $('snapshot').onclick=async()=>{
+  if(scanning||reps.some(r=>r.mode))return;
+  stop();const list=reps.filter(r=>r.url&&!r.loadError);
+  if(!list.length)return status('Open a video to take a screenshot.');
+  $('snapshot').disabled=true;
+  try{
+   await new Promise(resolve=>requestAnimationFrame(resolve));
+   for(let i=0;i<60&&list.some(r=>r.v.seeking||!ready(r));i++)await new Promise(resolve=>setTimeout(resolve,32));
+   if(list.some(r=>r.v.seeking||!ready(r)))return status('Frame still loading. Try Screenshot again.');
+   frames=list.map(r=>{
+    const crop=r.crop||{x:0,y:0,w:r.v.videoWidth,h:r.v.videoHeight},image=document.createElement('canvas');
+    const w=Math.round(H*crop.w/crop.h);
+    image.width=w;image.height=H;
+    image.getContext('2d').drawImage(r.v,crop.x,crop.y,crop.w,crop.h,0,0,w,H);
+    return {image,id:r.id,time:fmt(r.v.currentTime,3),w}
+   });
+   marks=[];undo=[];redo=[];tool='angle';$('shotView').disabled=frames.length===1;
+   $('shotView').value=frames.length===1?frames[0].id:'both';layout();modal.showModal()
+  }catch{status('Screenshot failed. Pause on a decoded frame and try again.')}
+  finally{$('snapshot').disabled=false}
+ };
+ $('shotView').onchange=layout;
+ for(const name of ['Line','Angle'])$('shot'+name).onclick=()=>{tool=name.toLowerCase();pending=[];render()};
+ $('shotColor').onchange=render;
+ $('shotUndo').onclick=()=>{if(pending.length)pending.pop();else if(undo.length){redo.push(marks);marks=undo.pop()}render()};
+ $('shotRedo').onclick=()=>{if(redo.length){undo.push(marks);marks=redo.pop()}render()};
+ $('shotClear').onclick=()=>{pending=[];remember();marks=marks.filter(m=>!visible.some(f=>f.id===m.id));render()};
+ function point(e,id){
+  const rect=board.getBoundingClientRect(),x=(e.clientX-rect.left)*board.width/rect.width,y=(e.clientY-rect.top)*board.height/rect.height-head;
+  const f=visible.find(f=>id?f.id===id:x>=f.left&&x<=f.left+f.w);
+  if(!f||(!id&&(y<0||y>H)))return null;
+  return {id:f.id,x:Math.min(f.w,Math.max(0,x-f.left)),y:Math.min(H,Math.max(0,y))}
+ }
+ const gap=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+ board.onpointerdown=e=>{
+  if(drag||e.button!==0)return;
+  const p=point(e);if(!p)return;
+  if(pending.length&&pending[0].id!==p.id){$('shotHint').textContent='Finish on the same rep or tap Undo.';return}
+  board.setPointerCapture(e.pointerId);
+  drag={pointer:e.pointerId,start:p,prior:marks,index:-1};
+  if(!pending.length){
+   let best=Math.max(13,(e.pointerType==='touch'?12:7)*board.width/board.getBoundingClientRect().width);
+   marks.forEach((m,i)=>{if(m.id===p.id)m.points.forEach((q,j)=>{const d=gap(q,p);if(d<best){best=d;drag.index=i;drag.j=j}})})
+  }
+  hint()
+ };
+ function moved(p){
+  const {prior,index,j}=drag;
+  marks=prior.map((m,i)=>i!==index?m:{...m,points:m.points.map((q,k)=>k===j?p:q)})
+ }
+ board.onpointermove=e=>{
+  if(drag?.pointer!==e.pointerId)return;
+  const p=point(e,drag.start.id);
+  if(drag.index>=0)moved(p);
+  else if(tool==='line'&&!pending.length)marks=[...drag.prior,{id:p.id,points:[drag.start,p],color:$('shotColor').value}];
+  render()
+ };
+ board.onpointercancel=e=>{if(drag?.pointer===e.pointerId){marks=drag.prior;drag=null;render()}};
+ board.onpointerup=e=>{
+  if(drag?.pointer!==e.pointerId)return;
+  const {prior,index,start,j}=drag,p=point(e,start.id);marks=prior;
+  if(index>=0){
+   if(gap(p,start)>2&&prior[index].points.every((q,k)=>k===j||gap(q,p)>4)){remember();moved(p)}
+  }else{
+   if(!pending.length&&tool==='line'&&gap(p,start)>Math.max(8,board.width*4/board.getBoundingClientRect().width))pending.push(start);
+   if(pending.every(q=>gap(q,p)>4))pending.push(p);
+   if(pending.length===(tool==='line'?2:3)){
+    remember();marks=[...marks,{id:p.id,color:$('shotColor').value,points:pending}];pending=[]
+   }
+  }
+  drag=null;render()
+ };
+ $('shotSave').onclick=()=>{
+  const link=document.createElement('a');
+  link.download='SprintLab-'+visible.map(f=>f.id+'-'+f.time).join('_')+'.png';
+  try{link.href=board.toDataURL('image/png');link.click()}catch{$('shotHint').textContent='Could not save. Try a device screenshot.'}
+ };
+ $('shotClose').onclick=()=>modal.close();
+ modal.onclose=()=>{frames=[];visible=[];marks=[];undo=[];redo=[];pending=[];drag=null;board.width=board.height=1}
+}
+
+if(typeof ResizeObserver==='function'){
+ const timeline=$('scrub'),ticks=$('trackbar');
+ const alignTicks=new ResizeObserver(()=>{
+  const row=timeline.parentElement.getBoundingClientRect(),slider=timeline.getBoundingClientRect();
+  if(!slider.width)return;
+  ticks.style.marginLeft=(slider.left-row.left+8)+'px';ticks.style.marginRight=(row.right-slider.right+8)+'px';
+ });
+ alignTicks.observe(timeline);alignTicks.observe(timeline.parentElement);
+}
 </script></body></html>
 
 
